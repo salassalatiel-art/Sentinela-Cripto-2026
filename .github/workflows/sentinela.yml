@@ -1,0 +1,30 @@
+name: Sentinela Cripto 2026
+
+on:
+  schedule:
+    # Programado para rodar todos os domingos às 21:00 (Brasília)
+    # 00:00 UTC = 21:00 Brasília
+    - cron: '0 0 * * 0'
+  workflow_dispatch: # Este botão permite que você rode o robô manualmente!
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v3
+
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Instalar dependências
+        run: |
+          pip install -r requirements.txt
+
+      - name: Executar Sentinela
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py
