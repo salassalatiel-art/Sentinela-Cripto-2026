@@ -2,10 +2,8 @@ name: Sentinela Cripto 2026
 
 on:
   schedule:
-    # Programado para rodar todos os domingos às 21:00 (Brasília)
-    # 00:00 UTC = 21:00 Brasília
     - cron: '0 0 * * 0'
-  workflow_dispatch: # Este botão permite que você rode o robô manualmente!
+  workflow_dispatch: 
 
 jobs:
   build:
@@ -14,14 +12,15 @@ jobs:
       - name: Checkout do código
         uses: actions/checkout@v3
 
-      - name: Configurar Python
+      - name: Configurar Python 3.12
         uses: actions/setup-python@v4
         with:
-          python-version: '3.10'
+          python-version: '3.12' # Atualizado para a versão que o erro pediu
 
       - name: Instalar dependências
         run: |
-          pip install -r requirements.txt
+          python -m pip install --upgrade pip
+          pip install yfinance pandas pandas_ta requests
 
       - name: Executar Sentinela
         env:
